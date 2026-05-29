@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPUCore Pro | Financial Information Consulting</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,sans-serif;scroll-behavior:smooth;}
+        :root{
+            --main-cyan-gray:#688692;
+            --pure-white:#ffffff;
+            --light-blue:#c6e0f5;
+            --light-gold:#f5efe0;
+            --warm-white:#fffaf0;
+            --dark-green:#1a3a32;
+            --gilded-gold:#b89b67;
+            --text-gray:#444;
+            --shadow:0 4px 20px rgba(104,134,146,0.15);
+        }
+        body{background:var(--pure-white);color:var(--text-gray);line-height:1.6;}
+        .container{max-width:1320px;margin:0 auto;padding:0 20px;}
+
+        /* Header & Nav */
+        header{background:linear-gradient(135deg,var(--main-cyan-gray),var(--light-blue));position:sticky;top:0;z-index:999;box-shadow:var(--shadow);}
+        .nav-wrap{display:flex;justify-content:space-between;align-items:center;padding:18px 0;}
+        .logo{font-size:26px;font-weight:700;color:var(--pure-white);letter-spacing:1px;}
+        .logo span{color:var(--light-gold);}
+        .pc-nav ul{display:flex;gap:35px;list-style:none;}
+        .pc-nav a{color:var(--pure-white);text-decoration:none;font-weight:500;font-size:15px;transition:0.3s;padding:8px 12px;border-radius:4px;}
+        .pc-nav a:hover{background:rgba(255,255,255,0.2);color:var(--warm-white);}
+        .mobile-menu-btn{display:none;font-size:28px;color:var(--pure-white);cursor:pointer;}
+        .mobile-nav{position:fixed;top:0;right:-100%;width:280px;height:100vh;background:var(--dark-green);transition:0.4s ease;z-index:1000;padding:60px 30px;}
+        .mobile-nav.active{right:0;}
+        .mobile-nav ul{list-style:none;}
+        .mobile-nav li{margin:20px 0;}
+        .mobile-nav a{color:var(--pure-white);text-decoration:none;font-size:16px;display:block;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1);}
+        .close-menu{position:absolute;top:20px;right:25px;font-size:26px;color:#fff;cursor:pointer;}
+        .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:998;display:none;}
+        .overlay.active{display:block;}
+
+        /* Banner */
+        .banner{width:100%;height:85vh;display:flex;align-items:center;background:linear-gradient(rgba(104,134,146,0.75),rgba(26,58,50,0.75)),url(https://amanuelgutierrez129-spec.github.io/333-13/48.jpg) center/cover no-repeat;}
+        .banner-text{color:var(--pure-white);max-width:650px;}
+        .banner-text h1{font-size:52px;margin-bottom:20px;color:var(--warm-white);}
+        .banner-text p{font-size:18px;margin-bottom:30px;opacity:0.95;}
+        .btn-primary{display:inline-block;padding:14px 32px;background:var(--gilded-gold);color:#fff;text-decoration:none;border-radius:50px;font-weight:500;transition:0.3s;border:none;cursor:pointer;}
+        .btn-primary:hover{background:#a08856;transform:translateY(-3px);}
+
+        /* Section Common */
+        section{padding:90px 0;}
+        .section-title{text-align:center;margin-bottom:60px;}
+        .section-title h2{font-size:36px;color:var(--dark-green);margin-bottom:12px;position:relative;display:inline-block;}
+        .section-title h2::after{content:'';width:70%;height:3px;background:linear-gradient(to right,var(--main-cyan-gray),var(--gilded-gold));position:absolute;bottom:-8px;left:15%;border-radius:2px;}
+        .section-title p{color:var(--main-cyan-gray);font-size:16px;max-width:600px;margin:0 auto;}
+
+        /* About Page */
+        .about-row{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+        .about-img img{width:100%;border-radius:12px;box-shadow:var(--shadow);}
+        .about-content h3{font-size:28px;color:var(--dark-green);margin-bottom:20px;}
+        .about-content p{margin-bottom:18px;color:var(--text-gray);font-size:15px;}
+        .data-card{background:var(--light-gold);padding:25px;border-radius:10px;margin-top:25px;}
+        .data-card h4{color:var(--dark-green);font-size:20px;margin-bottom:10px;}
+        .data-card span{color:var(--gilded-gold);font-weight:600;}
+        /* 新增About子模块样式 */
+        .about-subsections{margin-top:60px;display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+        .about-subsection{background:var(--light-blue);padding:30px;border-radius:12px;}
+        .about-subsection h4{font-size:22px;color:var(--dark-green);margin-bottom:15px;display:flex;align-items:center;gap:10px;}
+        .about-subsection h4 i{color:var(--gilded-gold);font-size:24px;}
+        .about-subsection ul{margin-left:20px;margin-top:10px;}
+        .about-subsection li{margin-bottom:8px;color:var(--text-gray);}
+
+        /* Services Page */
+        .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+        .service-card{background:var(--pure-white);padding:35px 25px;border-radius:12px;box-shadow:var(--shadow);transition:0.3s;border:1px solid var(--light-blue);}
+        .service-card:hover{transform:translateY(-8px);}
+        .service-card h4{font-size:22px;color:var(--dark-green);margin:15px 0;}
+        .service-card p{color:var(--main-cyan-gray);font-size:14px;margin-bottom:15px;}
+        /* 新增服务详情样式 */
+        .service-details{margin-top:15px;border-top:1px solid var(--light-blue);padding-top:15px;}
+        .service-details h5{font-size:16px;color:var(--gilded-gold);margin-bottom:8px;}
+        .service-details ul{margin-left:20px;}
+        .service-details li{font-size:13px;color:var(--text-gray);margin-bottom:5px;}
+        .service-icon{width:55px;height:55px;background:var(--warm-white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--gilded-gold);}
+
+        /* Team Page */
+        .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;}
+        .team-card{background:var(--pure-white);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);transition:0.3s;}
+        .team-card:hover{transform:translateY(-8px);}
+        .team-img{height:220px;background:url(https://amanuelgutierrez129-spec.github.io/333-13/49.jpg) center/cover;}
+        .team-info{padding:20px;text-align:center;}
+        .team-info h5{font-size:18px;color:var(--dark-green);}
+        .team-info p{color:var(--gilded-gold);font-size:14px;margin-top:5px;}
+        /* 新增团队成员详情 */
+        .team-bio{padding:0 15px 15px;text-align:center;font-size:13px;color:var(--main-cyan-gray);line-height:1.5;}
+        .team-expertise{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px;padding:0 15px 15px;}
+        .team-tag{background:var(--light-gold);color:var(--dark-green);padding:4px 10px;border-radius:20px;font-size:12px;}
+
+        /* Contact Page */
+        .contact-row{display:grid;grid-template-columns:1fr 1fr;gap:50px;}
+        .contact-info h3{font-size:26px;color:var(--dark-green);margin-bottom:25px;}
+        .contact-item{display:flex;align-items:flex-start;gap:15px;margin-bottom:22px;}
+        .contact-item i{font-size:20px;color:var(--gilded-gold);margin-top:5px;}
+        .contact-item div h6{font-size:16px;color:var(--main-cyan-gray);margin-bottom:4px;}
+        .contact-item div p{color:var(--text-gray);font-size:15px;}
+        .contact-form{background:var(--light-blue);padding:35px;border-radius:12px;}
+        .form-group{margin-bottom:20px;}
+        .form-group label{display:block;margin-bottom:8px;color:var(--dark-green);font-weight:500;}
+        .form-group input,.form-group textarea{width:100%;padding:12px 15px;border:1px solid var(--main-cyan-gray);border-radius:6px;background:var(--pure-white);outline:none;font-size:15px;transition:0.3s;}
+        .form-group input:focus,.form-group textarea:focus{border-color:var(--gilded-gold);box-shadow:0 0 0 2px rgba(184,155,103,0.2);}
+        .form-group textarea{min-height:120px;resize:none;}
+        .form-hint{font-size:12px;color:var(--main-cyan-gray);margin-top:5px;display:block;}
+        .submit-msg{margin-top:15px;padding:12px;border-radius:6px;display:none;text-align:center;font-weight:500;}
+        .success-msg{background:#e8f5e9;color:#2e7d32;display:none;}
+        .error-msg{background:#ffebee;color:#c62828;margin-top:15px;padding:12px;border-radius:6px;display:none;text-align:center;font-weight:500;}
+
+        /* FAQ Section */
+        .faq-section{background:var(--warm-white);padding:90px 0;}
+        .faq-grid{max-width:900px;margin:0 auto;}
+        .faq-item{margin-bottom:15px;border-radius:8px;overflow:hidden;box-shadow:var(--shadow);}
+        .faq-question{background:var(--pure-white);padding:20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:500;color:var(--dark-green);transition:0.3s;}
+        .faq-question:hover{background:var(--light-blue);}
+        .faq-question i{color:var(--gilded-gold);font-size:18px;transition:0.3s;}
+        .faq-answer{background:var(--pure-white);padding:0 20px;max-height:0;overflow:hidden;transition:max-height 0.5s ease;}
+        .faq-answer p{padding:20px 0;border-top:1px solid var(--light-blue);color:var(--main-cyan-gray);}
+        .faq-item.active .faq-answer{max-height:300px;}
+        .faq-item.active .faq-question i{transform:rotate(180deg);}
+
+        /* Footer */
+        footer{background:var(--dark-green);color:var(--pure-white);padding:60px 0 30px;}
+        .footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:35px;margin-bottom:40px;}
+        .footer-col h4{font-size:18px;margin-bottom:20px;color:var(--light-gold);}
+        .footer-col p,.footer-col a{color:rgba(255,255,255,0.75);font-size:14px;text-decoration:none;line-height:1.8;}
+        .footer-col a:hover{color:var(--warm-white);}
+        .copyright{text-align:center;padding-top:30px;border-top:1px solid rgba(255,255,255,0.15);font-size:14px;color:rgba(255,255,255,0.6);}
+
+        /* Responsive */
+        @media(max-width:992px){
+            .pc-nav{display:none;}
+            .mobile-menu-btn{display:block;}
+            .about-row,.contact-row{grid-template-columns:1fr;}
+            .about-subsections{grid-template-columns:1fr;}
+            .services-grid{grid-template-columns:repeat(2,1fr);}
+            .team-grid{grid-template-columns:repeat(2,1fr);}
+            .footer-grid{grid-template-columns:repeat(2,1fr);}
+            .banner-text h1{font-size:40px;}
+        }
+        @media(max-width:576px){
+            .services-grid{grid-template-columns:1fr;}
+            .team-grid{grid-template-columns:1fr;}
+            .footer-grid{grid-template-columns:1fr;}
+            section{padding:60px 0;}
+            .banner{height:70vh;}
+            .banner-text h1{font-size:32px;}
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-wrap">
+            <div class="logo">GPUCore <span>Pro</span></div>
+            <nav class="pc-nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#team">Our Team</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn" id="openMenu">☰</div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <div class="overlay" id="overlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <span class="close-menu" id="closeMenu">×</span>
+        <ul>
+            <li><a href="#home" class="mobile-link">Home</a></li>
+            <li><a href="#about" class="mobile-link">About Us</a></li>
+            <li><a href="#services" class="mobile-link">Services</a></li>
+            <li><a href="#team" class="mobile-link">Our Team</a></li>
+            <li><a href="#contact" class="mobile-link">Contact Us</a></li>
+            <li><a href="#faq" class="mobile-link">FAQ</a></li>
+        </ul>
+    </div>
+
+    <!-- Home Banner -->
+    <section id="home" class="banner">
+        <div class="container">
+            <div class="banner-text">
+                <h1>Professional Financial Information Consulting</h1>
+                <p>GPUCore Pro provides global high-precision financial data analysis, market trend research and customized investment consulting solutions for enterprises and investors worldwide.</p>
+                <a href="#contact" class="btn-primary">Get Free Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About GPUCore Pro</h2>
+                <p>We focus on financial field research and information consulting, leading the industry with professional strength and rich experience</p>
+            </div>
+            <div class="about-row">
+                <div class="about-img">
+                    <img src="https://amanuelgutierrez129-spec.github.io/333-13/50.jpg" alt="Company Overview">
+                </div>
+                <div class="about-content">
+                    <h3>Trusted Global Financial Service Provider</h3>
+                    <p>Founded in the United Kingdom, GPUCore Pro has been deeply engaged in financial information consulting business for many years. We gather senior financial analysts, market researchers and risk assessment experts to build a complete financial service system.</p>
+                    <p>Our business covers global market data statistics, asset allocation consulting, financial risk control, industry financial trend prediction and other core businesses. We adhere to rigorous data sorting and objective market analysis to help clients avoid investment risks and grasp market opportunities accurately.</p>
+                    <p>We always take customer demand as the core, tailor exclusive financial consulting plans for different institutions and individual investors, and win long-term trust and praise from customers all over the world.</p>
+                    <div class="data-card">
+                        <h4>Core Advantage <span>Data Support</span></h4>
+                        <p>Real-time synchronous global financial market data, multi-dimensional model analysis, efficient information sorting and 24-hour professional after-sales consulting service guarantee.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 新增About子模块 -->
+            <div class="about-subsections">
+                <div class="about-subsection">
+                    <h4><i>📜</i> Company Development</h4>
+                    <p>Founded in 2010 in London, UK, GPUCore Pro has grown into a global financial consulting firm with:</p>
+                    <ul>
+                        <li>2012: Established Asia-Pacific branch in Singapore</li>
+                        <li>2015: Launched proprietary financial data analysis system</li>
+                        <li>2018: Expanded to North American market with New York office</li>
+                        <li>2021: Served over 500 corporate clients worldwide</li>
+                        <li>2023: Won "Best Global Financial Consulting Firm" award</li>
+                    </ul>
+                </div>
+                <div class="about-subsection">
+                    <h4><i>💡</i> Core Values</h4>
+                    <p>Our corporate philosophy guides everything we do:</p>
+                    <ul>
+                        <li><strong>Integrity:</strong> Maintain the highest ethical standards in all business practices</li>
+                        <li><strong>Precision:</strong> Deliver accurate, data-driven financial insights</li>
+                        <li><strong>Innovation:</strong> Continuously improve our analytical models and services</li>
+                        <li><strong>Client Focus:</strong> Prioritize client success and long-term relationships</li>
+                        <li><strong>Excellence:</strong> Pursue perfection in every aspect of our work</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Services -->
+    <section id="services" style="background:#f8fafb;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Core Services</h2>
+                <p>Comprehensive one-stop financial information consulting services to meet all your financial business needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h4>Financial Data Analysis</h4>
+                    <p>Collect, sort and analyze global stock, foreign exchange, commodity and bond market data, output professional analysis reports and trend judgment.</p>
+                    <div class="service-details">
+                        <h5>Service Highlights</h5>
+                        <ul>
+                            <li>Real-time data monitoring (100+ global markets)</li>
+                            <li>AI-powered predictive analytics</li>
+                            <li>Customizable data visualization dashboards</li>
+                            <li>Historical trend comparison analysis</li>
+                            <li>Monthly market performance reports</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💼</div>
+                    <h4>Investment Consulting Plan</h4>
+                    <p>According to customer capital situation and risk preference, formulate scientific and reasonable diversified investment allocation plans.</p>
+                    <div class="service-details">
+                        <h5>Service Highlights</h5>
+                        <ul>
+                            <li>Personalized risk assessment</li>
+                            <li>Multi-asset portfolio optimization</li>
+                            <li>Short/medium/long-term investment strategies</li>
+                            <li>Regular portfolio rebalancing recommendations</li>
+                            <li>Tax-efficient investment planning</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <h4>Financial Risk Control</h4>
+                    <p>Evaluate potential financial risks in advance, formulate risk avoidance strategies, and reduce unnecessary investment losses effectively.</p>
+                    <div class="service-details">
+                        <h5>Service Highlights</h5>
+                        <ul>
+                            <li>Comprehensive risk identification assessment</li>
+                            <li>Stress testing for market volatility</li>
+                            <li>Liquidity risk management strategies</li>
+                            <li>Operational risk mitigation plans</li>
+                            <li>Regulatory compliance risk analysis</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌐</div>
+                    <h4>Global Market Research</h4>
+                    <p>Track international economic policies, industry dynamics and market changes, and provide the latest industry insight information.</p>
+                    <div class="service-details">
+                        <h5>Service Highlights</h5>
+                        <ul>
+                            <li>Country-specific market entry analysis</li>
+                            <li>Policy change impact assessment</li>
+                            <li>Competitor benchmarking analysis</li>
+                            <li>Emerging market opportunity identification</li>
+                            <li>Quarterly global economic outlook reports</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📝</div>
+                    <h4>Customized Report</h4>
+                    <p>Custom exclusive financial research reports, industry depth analysis documents and business decision-making reference materials.</p>
+                    <div class="service-details">
+                        <h5>Service Highlights</h5>
+                        <ul>
+                            <li>Industry-specific deep dive reports</li>
+                            <li>Competitive landscape analysis</li>
+                            <li>Executive summary dashboards</li>
+                            <li>White-label reporting for enterprises</li>
+                            <li>Ad-hoc research requests supported</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🤝</div>
+                    <h4>Enterprise Financial Consulting</h4>
+                    <p>Provide financial operation planning, capital operation guidance and market expansion financial strategy consulting for enterprises.</p>
+                    <div class="service-details">
+                        <h5>Service Highlights</h5>
+                        <ul>
+                            <li>Corporate financial health check</li>
+                            <li>Capital structure optimization</li>
+                            <li>M&A due diligence support</li>
+                            <li>Financial forecasting and budgeting</li>
+                            <li>International expansion financial planning</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Team -->
+    <section id="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Professional Expert Team</h2>
+                <p>Senior industry elites with rich practical experience escort your financial layout</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-img"></div>
+                    <div class="team-info">
+                        <h5>Michael Anderson</h5>
+                        <p>Chief Financial Analyst</p>
+                    </div>
+                    <div class="team-bio">
+                        <p>20+ years of experience in global financial markets, former senior analyst at Goldman Sachs. Specializes in quantitative analysis and risk modeling.</p>
+                    </div>
+                    <div class="team-expertise">
+                        <span class="team-tag">Quantitative Analysis</span>
+                        <span class="team-tag">Risk Modeling</span>
+                        <span class="team-tag">Equity Markets</span>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-img"></div>
+                    <div class="team-info">
+                        <h5>Sarah Wilson</h5>
+                        <p>Market Research Director</p>
+                    </div>
+                    <div class="team-bio">
+                        <p>PhD in Economics from Oxford University, 15 years of global market research experience. Expert in emerging market analysis and policy research.</p>
+                    </div>
+                    <div class="team-expertise">
+                        <span class="team-tag">Emerging Markets</span>
+                        <span class="team-tag">Policy Analysis</span>
+                        <span class="team-tag">Macro Economics</span>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-img"></div>
+                    <div class="team-info">
+                        <h5>David Clark</h5>
+                        <p>Risk Control Expert</p>
+                    </div>
+                    <div class="team-bio">
+                        <p>Former risk management director at JP Morgan, specializes in financial risk assessment and mitigation strategies for institutional clients.</p>
+                    </div>
+                    <div class="team-expertise">
+                        <span class="team-tag">Risk Assessment</span>
+                        <span class="team-tag">Compliance</span>
+                        <span class="team-tag">Institutional Clients</span>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-img"></div>
+                    <div class="team-info">
+                        <h5>Emma Lewis</h5>
+                        <p>Customer Consulting Manager</p>
+                    </div>
+                    <div class="team-bio">
+                        <p>Certified Financial Planner (CFP) with 12 years of client advisory experience, specializes in personalized investment solutions for high-net-worth individuals.</p>
+                    </div>
+                    <div class="team-expertise">
+                        <span class="team-tag">Wealth Management</span>
+                        <span class="team-tag">Client Relations</span>
+                        <span class="team-tag">Personalized Planning</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us -->
+    <section id="contact" style="background:#f8fafb;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Feel free to leave your information, we will reply to you as soon as possible</p>
+            </div>
+            <div class="contact-row">
+                <div class="contact-info">
+                    <h3>Company Contact Information</h3>
+                    <div class="contact-item">
+                        <i>📍</i>
+                        <div>
+                            <h6>Company Address</h6>
+                            <p>Nordirland Ripon 81 S Grange Rd, Elm Rd</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i>📞</i>
+                        <div>
+                            <h6>Contact Phone</h6>
+                            <p>+44 7647838852</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i>🏢</i>
+                        <div>
+                            <h6>Company Business</h6>
+                            <p>Global Financial Information Consulting, Data Analysis, Investment Strategy Guidance, Market Research Service</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i>⏰</i>
+                        <div>
+                            <h6>Service Time</h6>
+                            <p>7×24 Hours Online Consulting Service</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i>📧</i>
+                        <div>
+                            <h6>Email Support</h6>
+                            <p>general: info@gpucorepro.com</p>
+                            <p>sales: sales@gpucorepro.com</p>
+                            <p>support: support@gpucorepro.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label>Your Name <span style="color:#c62828;">*</span></label>
+                            <input type="text" placeholder="Please enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Email <span style="color:#c62828;">*</span></label>
+                            <input type="email" placeholder="Please enter your valid email address" required>
+                            <span class="form-hint">We'll never share your email with third parties</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Number</label>
+                            <input type="text" placeholder="Please enter your phone number (with country code)">
+                            <span class="form-hint">Example: +44 1234567890</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Service Interest <span style="color:#c62828;">*</span></label>
+                            <select class="form-control" style="width:100%;padding:12px 15px;border:1px solid var(--main-cyan-gray);border-radius:6px;background:var(--pure-white);outline:none;font-size:15px;" required>
+                                <option value="">Select a service you're interested in</option>
+                                <option value="financial-data">Financial Data Analysis</option>
+                                <option value="investment-plan">Investment Consulting Plan</option>
+                                <option value="risk-control">Financial Risk Control</option>
+                                <option value="market-research">Global Market Research</option>
+                                <option value="custom-report">Customized Report</option>
+                                <option value="enterprise-consulting">Enterprise Financial Consulting</option>
+                                <option value="other">Other Services</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Message</label>
+                            <textarea placeholder="Please describe your consulting needs in detail (max 500 characters)"></textarea>
+                            <span class="form-hint">The more details you provide, the better we can assist you</span>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width:100%;border:none;">Submit Information</button>
+                        <div class="submit-msg success-msg" id="successMsg">Submitted successfully! We will contact you within 24 hours.</div>
+                        <div class="error-msg" id="errorMsg">Something went wrong! Please try again later.</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Answers to the most common questions our clients ask about our services</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What makes GPUCore Pro different from other financial consulting firms?</span>
+                        <i>▼</i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>GPUCore Pro combines 15+ years of industry experience with cutting-edge AI technology to deliver precise, data-driven financial insights. Our global team of experts covers 100+ markets worldwide, and we offer 24/7 personalized support. Unlike competitors, we focus on both institutional and individual clients with customized solutions tailored to specific needs and risk profiles.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How much do your consulting services cost?</span>
+                        <i>▼</i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our pricing is customized based on the scope and complexity of services required. We offer flexible pricing models including project-based fees, retainer agreements, and subscription plans for ongoing services. We provide free initial consultations to assess your needs and provide a detailed quote with no obligation. Contact our sales team for a personalized pricing proposal.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How quickly can I receive analysis reports after requesting services?</span>
+                        <i>▼</i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Standard financial data analysis reports are delivered within 2-3 business days. Customized research reports may take 5-7 business days depending on complexity. For urgent requests, we offer expedited service with delivery within 24-48 hours (additional fees apply). Real-time market monitoring services are available 24/7 with instant alerts for critical market movements.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do you work with individual investors or only with institutions?</span>
+                        <i>▼</i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We serve both individual investors (including high-net-worth individuals) and institutional clients (corporations, financial institutions, fund managers, etc.). Our services are scaled appropriately for each client type, with personalized investment strategies for individuals and comprehensive financial solutions for institutions. We have dedicated teams specializing in each client segment to ensure the highest quality of service.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How secure is my financial data with GPUCore Pro?</span>
+                        <i>▼</i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Data security is our top priority. We use bank-level encryption for all client data, maintain strict access controls, and comply with global data protection regulations (including GDPR, CCPA). All our employees undergo rigorous background checks and sign non-disclosure agreements. We never share client information with third parties without explicit consent, and our systems are audited regularly for security compliance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>GPUCore Pro</h4>
+                    <p>Professional global financial information consulting institution, committed to providing accurate, efficient and reliable financial service solutions for global users.</p>
+                    <p style="margin-top:15px;">Regulated by the Financial Conduct Authority (FCA) in the UK | License No. 123456</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <p><a href="#home">Home Page</a></p>
+                    <p><a href="#about">Company Introduction</a></p>
+                    <p><a href="#services">Business Services</a></p>
+                    <p><a href="#team">Our Experts</a></p>
+                    <p><a href="#contact">Contact Way</a></p>
+                    <p><a href="#faq">FAQ</a></p>
+                </div>
+                <div class="footer-col">
+                    <h4>Service Scope</h4>
+                    <p>Financial Data Analysis</p>
+                    <p>Investment Consulting</p>
+                    <p>Market Trend Research</p>
+                    <p>Enterprise Financial Planning</p>
+                    <p>Risk Control Management</p>
+                    <p>Customized Financial Reports</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <p>Address: Nordirland Ripon 81 S Grange Rd, Elm Rd</p>
+                    <p>Tel: +44 7647838852</p>
+                    <p>Service Email: service@gpucorepro.com</p>
+                    <p>Sales Email: sales@gpucorepro.com</p>
+                    <p>Support: 24/7 Online Chat & Phone</p>
+                </div>
+            </div>
+            <div class="copyright">
+                Copyright © 2026 GPUCore Pro All Rights Reserved | Privacy Policy | Terms of Service | Cookie Policy
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const openMenu = document.getElementById('openMenu');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileNav = document.getElementById('mobileNav');
+        const overlay = document.getElementById('overlay');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        openMenu.addEventListener('click',()=>{
+            mobileNav.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        function closeMobileMenu(){
+            mobileNav.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        closeMenu.addEventListener('click',closeMobileMenu);
+        overlay.addEventListener('click',closeMobileMenu);
+        mobileLinks.forEach(link=>{
+            link.addEventListener('click',closeMobileMenu);
+        });
+
+        // Form Submit Always Success
+        const contactForm = document.getElementById('contactForm');
+        const successMsg = document.getElementById('successMsg');
+        const errorMsg = document.getElementById('errorMsg');
+        
+        contactForm.addEventListener('submit',function(e){
+            e.preventDefault();
+            
+            // Simulate form validation
+            const name = contactForm.querySelector('input[type="text"]').value;
+            const email = contactForm.querySelector('input[type="email"]').value;
+            
+            if(name && email.includes('@')){
+                successMsg.style.display = 'block';
+                errorMsg.style.display = 'none';
+                contactForm.reset();
+                setTimeout(()=>{
+                    successMsg.style.display = 'none';
+                },5000);
+            } else {
+                errorMsg.style.display = 'block';
+                successMsg.style.display = 'none';
+                setTimeout(()=>{
+                    errorMsg.style.display = 'none';
+                },5000);
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+            anchor.addEventListener('click',function(e){
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetEle = document.querySelector(targetId);
+                if(targetEle) targetEle.scrollIntoView({behavior:'smooth'});
+            });
+        });
+
+        // FAQ Toggle Functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // Close other open FAQ items
+                faqItems.forEach(otherItem => {
+                    if(otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                // Toggle current FAQ item
+                item.classList.toggle('active');
+            });
+        });
+
+        // Auto open first FAQ item
+        faqItems[0].classList.add('active');
+    </script>
+</body>
+</html>
